@@ -1,0 +1,407 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>あとウナギ何回食べられる？</title>
+
+    <!-- フォントの読み込み -->
+    <link href="https://fonts.googleapis.com/css2?family=WDXL+Lubrifont+JP+N&display=swap" rel="stylesheet">
+
+    <!-- CSSの読み込み -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Lottieの読み込み -->
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+    <!-- JavaScriptの読み込み -->
+    <script defer src="animation-data.js"></script>
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+
+    <!-- ヘッダー -->
+    <header>
+        UNAGI JOURNAL
+        <span>食卓から、未来を考える。</span>
+    </header>
+
+    <main>
+<section id="opening">
+    <div class="opening-stage">
+
+        <!-- ロゴ -->
+        <div id="opening-logo"></div>
+
+        <!-- 拡大するうなぎ丼 -->
+        <div id="opening-eel"></div>
+
+        <!-- 左右に開く赤い扉 -->
+        <div id="opening-gate-left"></div>
+        <div id="opening-gate-right"></div>
+
+        <!-- スクロール案内 -->
+        <div class="opening-scroll">
+            SCROLL
+            <span>↓</span>
+        </div>
+
+    </div>
+</section>
+        <!-- ① タイトル画面 -->
+        <section class="track" id="intro">
+
+            <div class="stage hero">
+
+                <!-- タイトルの文字 -->
+                <div class="hero-copy">
+                    <small>THE FUTURE OF UNAGI</small>
+
+                    <h1>
+                        あと<br>
+                        <em>ウナギ</em><br>
+                        何回食べられる？
+                    </h1>
+
+                    <p>
+                        いつものごちそうが、
+                        いつまでもあるとは限らない。
+                    </p>
+                </div>
+
+                <!-- うなぎ丼と箸のイラスト -->
+                <div class="art">
+
+                    <div class="sun"></div>
+
+                    <!-- 箸からウナギが落ちるLottieアニメーション -->
+                    <div id="chopsticks" data-animation="images/hasi.json"></div>
+
+                </div>
+
+                <div class="scroll">SCROLL ↓</div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ② クイズ画面 -->
+        <section class="quiz" id="quiz">
+
+            <small>01 / QUESTION</small>
+
+            <h2>
+                あと何回ウナギが<br>
+                食べられると思う？
+            </h2>
+
+            <!-- 3つの選択肢 -->
+            <div class="choices">
+
+                <button data-answer="0">
+                    <img src="images/bowl.png" alt="">
+                    あと10回
+                </button>
+
+                <button data-answer="1">
+                    <img src="images/bowl.png" alt="">
+                    あと100回
+                </button>
+
+                <button data-answer="2">
+                    <img src="images/bowl.png" alt="">
+                    わからない
+                </button>
+
+            </div>
+
+            <!-- ウナギ君と回答 -->
+            <div class="reply">
+
+                <div id="mascot"></div>
+
+                <p id="answer" aria-live="polite">
+                    どれだと思う？ 選んでみて！
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ③ うなぎの減少 -->
+        <section class="track" id="decline">
+
+            <div class="stage decline">
+
+                <small>02 / THE CRISIS</small>
+
+                <h2>消えゆく、ごちそう。</h2>
+
+                <!-- スクロールで変化する年代 -->
+                <strong id="year">1990</strong>
+
+                <!-- うなぎ丼のイラスト -->
+                <div class="meals">
+
+                    <img src="images/bowl.png" alt="うなぎ丼">
+
+                    <img src="images/bowl.png" alt="うなぎ丼">
+
+                    <img src="images/bowl.png" alt="うなぎ丼">
+
+                </div>
+<div id="catch-data">
+    <p>国内天然ウナギ漁獲量</p>
+    <strong id="catch-amount">約1,000 t</strong>
+</div>
+                <p>ニホンウナギは絶滅の危機にある。</p>
+                <div id="decline-question">
+    なぜ、ここまで<br>
+    減ってしまったのか？
+
+
+            </div>
+
+        </section>
+
+
+        <!-- ④ うなぎが川を泳ぐ画面 -->
+        <section class="track" id="river">
+
+            <div class="stage river">
+
+                <!-- 左右に開く画面 -->
+                <div class="gate left"></div>
+                <div class="gate right"></div>
+
+                <small>03 / LIFE OF UNAGI</small>
+
+                <h2>
+                    ウナギはなぜ、<br>
+                    消えつつあるのか？
+                </h2>
+
+                <!-- 川のイラスト -->
+                <svg class="water"
+                     viewBox="0 0 1000 360"
+                     preserveAspectRatio="none">
+
+                    <!-- 水の流れ -->
+                    <g id="waves"
+                       fill="none"
+                       stroke="#b7e0d6"
+                       stroke-width="4">
+
+                        <path d="M-200 80
+                                 Q-150 40 -100 80
+                                 T0 80 T100 80 T200 80
+                                 T300 80 T400 80 T500 80
+                                 T600 80 T700 80 T800 80
+                                 T900 80 T1000 80 T1100 80"/>
+
+                        <path d="M-200 260
+                                 Q-150 220 -100 260
+                                 T0 260 T100 260 T200 260
+                                 T300 260 T400 260 T500 260
+                                 T600 260 T700 260 T800 260
+                                 T900 260 T1000 260 T1100 260"/>
+
+                    </g>
+
+                    <!-- 泳ぐうなぎ -->
+                    <g id="fish">
+
+                        <path d="M-100 0 Q-65 -45 -30 0 T40 0"
+                              fill="none"
+                              stroke="#344b4b"
+                              stroke-width="22"
+                              stroke-linecap="round"/>
+
+                        <ellipse cx="40"
+                                 rx="20"
+                                 ry="13"
+                                 fill="#344b4b"/>
+
+                        <circle cx="47"
+                                cy="-4"
+                                r="3"
+                                fill="white"/>
+
+                    </g>
+
+                </svg>
+                <div id="net"></div>
+<div id="gomi-bukuro"></div>
+<div id="gomi-pet"></div>
+                <!-- うなぎの成長過程 -->
+                <h3 id="life">天然ウナギが減っている。</h3>
+<p id="lifeText">
+    海と川を行き来するウナギ。
+    その生息環境に、今、変化が起きている。
+</p>
+            </div>
+
+        </section>
+<!-- 完全養殖の画面 -->
+<section class="track" id="farming">
+
+    <div class="stage farming">
+
+        <small>04 / THE HOPE</small>
+
+        <h2>でも、希望はある。</h2>
+
+        <p>2010年、世界初の完全養殖に成功。</p>
+
+        <strong id="farm-year">2016年度</strong>
+
+        <!-- 水槽 -->
+        <div id="tank"></div>
+
+        <p>人工シラスウナギ1尾あたりの生産コスト</p>
+
+        <strong id="farm-price">約40,000円</strong>
+
+        <p>技術の進歩によって、大量生産への道が開かれている。</p>
+
+        <small>出典：水産研究・教育機構</small>
+
+    </div>
+
+</section>
+<!-- 私たちにできること -->
+<section id="action" class="action-section">
+
+    <small>05 / OUR ACTION</small>
+
+    <h2>
+        未来を変えらるのは、<br>
+        私たちかもしれない。
+    </h2>
+
+    <p>
+        技術の進歩だけではなく、<br>
+        私たちにもできることがある。
+    </p>
+
+    <!-- 川のイラスト -->
+  <div id="action-river">
+
+    <!-- 網 -->
+    <div id="action-net"></div>
+
+    <!-- ゴミ袋 -->
+    <div id="action-gomi-bukuro"
+         class="action-trash"></div>
+
+    <!-- ペットボトル -->
+    <div id="action-gomi-pet"
+         class="action-trash"></div>
+
+    <!-- ウナギ -->
+    <div id="action-fish"></div>
+
+</div>
+    <p>あなたにできることを選んでみよう。</p>
+
+    <div class="action-buttons">
+
+        <button data-action="0">
+            01. 選ぶことで、守る。
+            <span>
+                資源管理に配慮されたウナギを選ぶ。
+            </span>
+        </button>
+
+        <button data-action="1">
+            02. 暮らす場所を、守る。
+            <span>
+                川や海にゴミを流さず、環境を守る。
+            </span>
+        </button>
+
+        <button data-action="2">
+            03. 未来の技術を、育てる。
+            <span>
+                完全養殖の取り組みを知り、応援する。
+            </span>
+        </button>
+
+    </div>
+
+    <p id="action-message">
+        小さな行動から、始めてみよう。
+    </p>
+
+    <small class="action-note">
+        ※川の変化はイメージであり、実際の資源回復を予測するものではありません。
+    </small>
+
+</section>
+       <!-- ⑥ エンディング -->
+<section class="end" id="ending">
+
+    <small>05 / OUR FUTURE</small>
+
+    <h2>
+        育てる未来。<br>
+        守る未来。
+    </h2>
+
+    <p>
+        完全養殖は、ウナギの未来を変えるかもしれない。<br>
+        でも、天然ウナギがいなくなっても<br>
+        いいわけではない。
+    </p>
+
+    <!-- 大きなウナギ丼 -->
+    <div id="ending-animation"></div>
+
+    <!-- 最後のメッセージ -->
+    <div class="final-message">
+
+        <p>何回食べられるか、ではなく。</p>
+
+        <h2>
+            何年先も、<br>
+            食べられるように。
+        </h2>
+
+        <p>
+            天然ウナギと、その暮らす環境を守ろう。<br>
+            未来の食卓のために。
+        </p>
+
+    </div>
+
+    <!-- ウナギを箸でキャッチ -->
+    <div id="final-catch">
+        <div id="final-eel"></div>
+        <div id="final-chopsticks"></div>
+    </div>
+
+    <a href="https://www.jfa.maff.go.jp/">
+        ウナギについてもっと知る ↗
+    </a>
+
+    <small>UNAGI JOURNAL</small>
+
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        最初に戻る ↑
+    </button>
+
+</section>
+
+</main>
+
+<div id="travel-eel" aria-hidden="true"></div>
+
+</body>
+
+</html>

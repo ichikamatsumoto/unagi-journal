@@ -1,0 +1,669 @@
+:root{--cream:#f6ecd8;--ink:#422b22;--red:#b72e24;--teal:#639d98}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'WDXL Lubrifont JP N',sans-serif}
+header{position:absolute;top:0;z-index:5;width:100%;padding:22px 5%;display:flex;justify-content:space-between;border-bottom:1px solid #422b2255;letter-spacing:.12em;font-size:14px}
+small{letter-spacing:.18em;font-weight:bold}
+h1,h2,h3,p{margin:0}
+h2{font-size:clamp(32px,5vw,72px);line-height:1.2;margin:20px 0}
+p{line-height:1.8}
+.track{height:280vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.hero{display:grid;grid-template-columns:46% 54%;padding:7vw 5vw;text-align:left}
+.hero-copy{z-index:2}
+h1{font-size:clamp(38px,6.2vw,100px);line-height:1.08;margin:18px 0;color:var(--red)}
+h1 em{font-style:normal;font-size:1.4em}
+.art{position:relative;width:100%;aspect-ratio:1.25}
+.sun{position:absolute;background:var(--teal);width:78%;height:95%;border-radius:50%;left:10%;top:0}
+.hero-bowl{position:absolute;width:65%;left:0;bottom:-4%;z-index:1}
+#chopsticks{position:absolute;inset:-15% -5% 0;z-index:2}
+.scroll{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);letter-spacing:.2em}
+.quiz,.end{min-height:100vh;padding:80px 6%;text-align:center}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1000px;margin:35px auto 0}
+button{font:inherit;color:inherit;cursor:pointer;background:transparent;border:1.5px solid var(--ink);padding:15px;border-radius:5px}
+button:hover,button.selected{background:#e8b94f}
+button:focus-visible{outline:3px solid var(--teal)}
+.choices img{display:block;width:85%;max-width:220px;margin:0 auto 15px}
+.choices button{font-size:clamp(16px,2.5vw,30px)}
+.reply{display:flex;align-items:center;justify-content:center;max-width:750px;margin:auto;gap:12px}
+#mascot{width:300px;height:290px;flex-shrink:0}
+#answer{background:white;border:1px solid var(--ink);border-radius:18px;padding:20px;text-align:left}
+.decline{background:var(--red);color:var(--cream);padding:30px}
+#year{font-size:clamp(80px,15vw,190px);color:#f4ce65;line-height:1}
+.meals{display:flex;width:min(85%,850px);justify-content:center;gap:12px;margin:20px}
+.meals img{width:30%;object-fit:contain}
+.river{background:#477f89;color:white;padding:20px}
+.water{width:100%;height:40%;overflow:visible}
+.gate{position:absolute;top:0;bottom:0;width:50%;background:#b72e24;z-index:3;pointer-events:none}
+.left{left:0}
+.right{right:0}
+.end img{width:min(450px,80%);margin:25px}
+.end a,.end button{display:block;margin:20px auto;width:fit-content;color:inherit}
+.end h2{color:var(--red)}
+@media(max-width:650px){.hero{grid-template-columns:1fr;grid-template-rows:auto auto;padding:80px 6% 50px;align-content:center}
+.hero-copy p{font-size:13px}
+.art{max-height:40vh;width:80%;margin:auto}
+.choices{gap:6px}
+.choices button{padding:8px}
+.reply{gap:0}
+#mascot{width:100px;height:150px}
+header span{font-size:10px}
+.quiz{padding:60px 4%}
+}
+
+
+#chopsticks{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+
+#ending-animation{width:min(450px,80%);height:350px;margin:auto}
+
+
+#chopsticks svg,#ending-animation svg{display:block;width:100%;height:100%}
+
+#travel-eel{position:fixed;z-index:8;pointer-events:none;overflow:visible}#travel-eel svg{overflow:visible!important} #intro{height:200vh}
+#catch-data {
+    text-align: center;
+    margin-bottom: 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#catch-amount {
+    font-size: 60px;
+    color: #f4ce65;
+}
+#decline .stage {
+    height: 120vh;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+#decline .meals {
+    width: min(80%, 700px);
+    margin: 10px;
+}
+#decline .stage {
+    height: 100vh;
+    justify-content: flex-start;
+    padding-top: 30px;
+    padding-bottom: 20px;
+}
+#decline h2 {
+    font-size: 50px;
+}
+#travel-eel {
+    position: fixed;
+    z-index: 100;
+    pointer-events: none;
+    overflow: visible;
+}
+
+#travel-eel svg {
+    overflow: visible !important;
+}
+/* 水の色をゆっくり変化させる */
+.river {
+    transition: background-color 0.8s ease;
+}
+
+/* 原因の見出し */
+#life {
+    font-size: 45px;
+    margin: 15px 0;
+}
+
+/* 原因の説明文 */
+#lifeText {
+    font-size: 20px;
+    max-width: 700px;
+    line-height: 1.8;
+}
+
+/* スクロール演出の長さ */
+#river {
+    height: 400vh;
+}
+#net {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+/* ゴミの共通設定 */
+#gomi-bukuro,
+#gomi-pet {
+    position: absolute;
+    width: 50%;
+    height: 50%;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+}
+
+/* ゴミ袋の位置 */
+#gomi-bukuro {
+    top: 15%;
+    left: -15%;
+}
+
+/* ペットボトルの位置 */
+#gomi-pet {
+    top: 35%;
+    left: 25%;
+}
+/* 完全養殖の画面 */
+#farming {
+    height: 350vh;
+}
+
+.farming {
+    background: #f6ecd8;
+    color: #422b22;
+    padding: 20px;
+}
+
+.farming h2 {
+    color: #b72e24;
+    font-size: 50px;
+}
+
+#farm-year {
+    font-size: 45px;
+    margin: 10px;
+}
+
+/* 水槽 */
+#tank {
+    position: relative;
+    width: min(75%, 700px);
+    height: 32vh;
+    background: #639d98;
+    border: 5px solid #422b22;
+    border-top: 15px solid #b9d7cf;
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+/* 水槽の中の稚魚 */
+.baby-eel {
+    position: absolute;
+    width: 9%;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* 生産コスト */
+#farm-price {
+    font-size: clamp(40px, 7vw, 90px);
+    color: #b72e24;
+    line-height: 1.2;
+    margin: 10px;
+}
+/* 最後のウナギ丼 */
+.end #ending-animation {
+    width: 100%;
+    max-width: 800px;
+    height: 70vh;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.end #ending-animation svg {
+    display: block;
+    position: relative;
+    width: 100% !important;
+    height: 100% !important;
+    transform: none !important;
+}
+
+/* 二重表示の防止 */
+#ending-animation > svg:not(:first-of-type) {
+    display: none !important;
+}
+
+/* 最後のメッセージ */
+.final-message {
+    padding: 30px 0 80px;
+    border: none;
+}
+
+.final-message h2 {
+    font-size: clamp(45px, 8vw, 110px);
+    color: #b72e24;
+    line-height: 1.2;
+    margin: 30px 0;
+}
+
+.final-message p {
+    font-size: 22px;
+    line-height: 1.8;
+}
+
+.end > small {
+    display: block;
+    margin: 30px 0;
+}
+
+
+/* 最後のメッセージ */
+.final-message {
+    padding: 30px 0 80px;
+    border: none;
+}
+
+.final-message h2 {
+    font-size: clamp(45px, 8vw, 110px);
+    color: #b72e24;
+    line-height: 1.2;
+    margin: 30px 0;
+}
+
+.final-message p {
+    font-size: 22px;
+    line-height: 1.8;
+}
+
+.end > small {
+    display: block;
+    margin: 30px 0;
+}
+.end #ending-animation {
+    width: 100%;
+    max-width: none;
+    height: 85vh;
+    margin: 0 auto;
+}
+
+.end #ending-animation svg {
+    transform: scale(0.9);
+    transform-origin: center;
+}
+.end #ending-animation {
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    overflow: visible;
+    position: relative;
+}
+
+.end #ending-animation svg {
+    position: absolute;
+    width: 170% !important;
+    height: 170% !important;
+    max-width: none !important;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) !important;
+    overflow: visible !important;
+}
+#ending-animation > svg:not(:first-of-type) {
+    display: none !important;
+}
+/* 最後のキャッチアニメーション */
+#final-catch {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    aspect-ratio: 1280 / 1024;
+    margin: 0 auto 40px;
+    overflow:visible;;
+}
+
+/* 箸 */
+#final-chopsticks {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: scale(1.5);
+    transform-origin: center center;
+    z-index: 2;
+}
+
+/* 落ちてくるウナギ */
+#final-eel {
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    left: 18%;
+    top: 71%;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    opacity: 0;
+}
+
+#final-chopsticks svg,
+#final-eel svg {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* メッセージと箸の間隔 */
+.final-message {
+    padding: 30px 0 10px;
+}
+/* オープニング画面 */
+
+#opening {
+    position: relative;
+    height: 220vh;
+    background: #f4ebd7;
+}
+
+.opening-stage {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#opening-logo {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    left: 55%;
+    top: 50%;
+    translate: -50% -50%;
+    transform-origin: 45% 35%;
+    will-change: transform, opacity;
+}
+
+#opening-logo svg {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.opening-scroll {
+    position: absolute;
+    bottom: 6%;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #a62903;
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-align: center;
+}
+
+.opening-scroll span {
+    display: block;
+    margin-top: 12px;
+    font-size: 24px;
+    animation: openingArrow 1.5s infinite;
+}
+
+@keyframes openingArrow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(10px);
+    }
+}
+#opening-eel {
+    position: absolute;
+    width: 65vw;
+    height: 45vh;
+    left: 50%;
+    top: 75%;
+    translate: -50% -50%;
+    transform-origin: center center;
+    will-change: transform, opacity;
+    pointer-events: none;
+    z-index: 1;
+}
+
+#opening-eel svg,
+#opening-eel canvas {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+#opening-logo {
+    z-index: 2;
+}
+
+.opening-scroll {
+    z-index: 3;
+}
+
+#opening-eel svg {
+    width: 100% !important;
+    height: 100% !important;
+}/* オープニングの赤い扉 */
+
+#opening-gate-left,
+#opening-gate-right {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    background: #b72e24;
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+}
+
+#opening-gate-left {
+    left: 0;
+}
+
+#opening-gate-right {
+    right: 0;
+}
+
+/* 次のページと重ねる */
+#opening {
+    height: 320vh;
+    margin-bottom: -100vh;
+    z-index: 20;
+}
+
+.opening-stage {
+    background: transparent;
+}
+
+#opening {
+    background: transparent;
+}
+
+#opening-logo,
+#opening-eel {
+    pointer-events: none;
+}
+/* 減少から川へのつなぎ */
+
+#decline {
+    height: 380vh;
+}
+
+#decline-question {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -40%);
+    width: 90%;
+font-size: clamp(24px, 3.5vw, 50px);
+    font-weight: bold;
+    line-height: 1.4;
+    color: #f6ecd8;
+    text-align: center;
+    opacity: 0;
+    z-index: 5;
+    pointer-events: none;
+}
+/* 私たちにできること */
+
+.action-section {
+    min-height: 100vh;
+    padding: 80px 6%;
+    background: #f6ecd8;
+    text-align: center;
+}
+
+.action-section h2 {
+    color: #b72e24;
+}
+
+/* 川 */
+#action-river {
+    position: relative;
+    width: min(100%, 850px);
+    height: 280px;
+    margin: 40px auto;
+    background: #858579;
+    overflow: hidden;
+    border-radius: 8px;
+    transition: background 1.2s ease;
+}
+
+/* 川の波 */
+#action-river::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 45px,
+        #ffffff33 47px,
+        transparent 49px
+    );
+}
+
+/* ゴミ */
+.action-trash {
+    position: absolute;
+    font-size: 40px;
+    color: #d6c6a7;
+    transition: opacity 1s;
+}
+
+.trash-one {
+    top: 20%;
+    left: 15%;
+}
+
+.trash-two {
+    top: 65%;
+    left: 80%;
+}
+
+/* 泳ぐウナギ */
+.action-eel {
+    position: absolute;
+    width: 100px;
+    animation: actionSwim 4s ease-in-out infinite;
+}
+
+@keyframes actionSwim {
+    0%, 100% {
+        transform: translateX(-15px);
+    }
+    50% {
+        transform: translateX(15px);
+    }
+}
+
+/* 選択ボタン */
+.action-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.action-buttons button {
+    padding: 25px 15px;
+    font-size: 20px;
+    transition: background 0.4s, color 0.4s;
+}
+
+.action-buttons button span {
+    display: block;
+    font-size: 14px;
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+.action-buttons button.selected {
+    background: #639d98;
+    color: #ffffff;
+}
+
+#action-message {
+    font-size: clamp(20px, 3vw, 35px);
+    color: #b72e24;
+    margin: 40px 0 20px;
+}
+
+.action-note {
+    font-size: 11px;
+    letter-spacing: 0;
+    font-weight: normal;
+}
+
+@media (max-width: 650px) {
+    .action-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+/* 川に浮かぶゴミ袋とペットボトル */
+
+#action-gomi-bukuro,
+#action-gomi-pet {
+    position: absolute;
+    width: 65%;
+    height: 100%;
+    opacity: 1;
+    z-index: 3;
+    pointer-events: none;
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+/* ゴミ袋の位置 */
+#action-gomi-bukuro {
+    top: -20%;
+    left: -10%;
+}
+
+/* ペットボトルの位置 */
+#action-gomi-pet {
+    top: 15%;
+    left: 35%;
+}
+
+/* ゴミが消える演出 */
+.action-trash.removed {
+    opacity: 0 !important;
+    transform: translateY(-40px) scale(0.7);
+}
+/* 課題解決ページの網 */
+
+#action-net {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 5;
+    opacity: 1;
+    pointer-events: none;
+    transition: transform 1.5s ease,
+                opacity 1.5s ease;
+}
+
+/* 網を引き上げる */
+#action-net.removed {
+    transform: translateY(-100%);
+    opacity: 0;
+}
